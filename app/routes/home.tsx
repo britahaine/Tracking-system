@@ -5,6 +5,7 @@ import { resumes } from "~/constants";
 import ResumeCard from "~/components/ResumeCard";
 import { useNavigate, type NavigateFunction } from "react-router";
 import { usePuterStore } from "~/lib/puter";
+import Upload from "./upload";
 
 export function meta({}: Route.MetaArgs) {
   return [
