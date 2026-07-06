@@ -11,10 +11,11 @@ export const meta = () => ([
 ])
 
 const Resume = () => {
-    const { auth, isLoading, fs, kv } = usePuterStore();
+    const { auth, isLoading, fs, kv, puterReady } = usePuterStore();
     const { id } = useParams();
     const [imageUrl, setImageUrl] = useState('');
     const [resumeUrl, setResumeUrl] = useState('');
+    
     const [feedback, setFeedback] = useState<Feedback | null>(null);
     const navigate = useNavigate();
 
@@ -24,6 +25,7 @@ const Resume = () => {
 
     useEffect(() => {
         const loadResume = async () => {
+            if (!puterReady) return console.warn('[Resume] puter not ready yet');
             const resume = await kv.get(`resume:${id}`);
 
             if(!resume) return;
@@ -47,7 +49,7 @@ const Resume = () => {
         }
 
         loadResume();
-    }, [id]);
+    }, [id, puterReady]);
 
     return (
         <main className="!pt-0">
