@@ -71,7 +71,6 @@ const Upload = () => {
         prepareInstructions({ jobTitle, jobDescription }),
       );
 
-      console.log("[Upload] AI feedback result: ==========>", feedback);
       if (!feedback) return setStatusText("Error: Failed to analyze resume");
 
       let feedbackText: string;
@@ -94,9 +93,17 @@ const Upload = () => {
       }
 
       data.feedback = JSON.parse(feedbackText);
-    } catch (error) {
+    } catch (error: any) {
       console.error("[Upload] Error during AI feedback:", error);
-      return setStatusText("Error: Failed to analyze resume");
+
+      if (error?.code === "insufficient_funds") {
+        setStatusText(
+          "Error: Your Puter account has run out of AI usage credits. Please check your Puter balance.",
+        );
+      } else {
+        setStatusText("Error: Failed to analyze resume");
+      }
+      return;
     }
 
     await kv.set(`resume:${uuid}`, JSON.stringify(data));

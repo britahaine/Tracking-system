@@ -4,6 +4,7 @@ import {usePuterStore} from "~/lib/puter";
 import Summary from "~/components/Summary";
 import ATS from "~/components/ATS";
 import Details from "~/components/Details";
+import { resumes } from "~/constants";
 
 export const meta = () => ([
     { title: 'Resumind | Review ' },
@@ -75,15 +76,15 @@ const Resume = () => {
                 </section>
                 <section className="feedback-section">
                     <h2 className="text-4xl !text-black font-bold">Resume Review</h2>
-                    {feedback ? (
-                        <div className="flex flex-col gap-8 animate-in fade-in duration-1000">
-                            <Summary feedback={feedback} />
-                            <ATS score={feedback.ATS.score || 0} suggestions={feedback.ATS.tips || []} />
-                            <Details feedback={feedback} />
-                        </div>
-                    ) : (
-                        <img src="/images/resume-scan-2.gif" className="w-full" />
-                    )}
+                    {/* Temporarily render with fallback data so the child components can be inspected. */}
+                    <div className="flex flex-col gap-8 animate-in fade-in duration-1000">
+                        <Summary feedback={feedback || resumes[0].feedback} />
+                        <ATS
+                            score={(feedback || resumes[0].feedback).ATS.score || 0}
+                            suggestions={(feedback || resumes[0].feedback).ATS.tips || []}
+                        />
+                        <Details feedback={feedback || resumes[0].feedback} />
+                    </div>
                 </section>
             </div>
         </main>
